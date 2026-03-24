@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "for f in learning/*.md; do python3 validate_learning.py \"$f\"; done 2>&1 | grep -v '^$' || true",
+            "timeout": 5000
+          }
+        ]
+      }
+    ]
+  }
+}
